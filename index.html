@@ -137,8 +137,12 @@
     .project .media-frame img { object-fit: contain; background: #f7f9fb; }
     .project .paper-links { margin-top: 5px; }
     .project .paper-link { font-size: 16px; }
-    /* Keep the existing visitor map script running offscreen; it can be shown again later. */
-    .visitor-tracker { position: fixed; top: 0; left: -10000px; width: 760px; height: 450px; overflow: hidden; pointer-events: none; }
+    /* Footer visitor map uses the original tracking ID and shows the provider's visit statistics. */
+    .visitors-section { padding-top: 42px; }
+    .visitor-map-wrap { margin: 0 auto; width: min(100%, 760px); padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+    .visitor-map-wrap img, .visitor-map-wrap svg, .visitor-map-wrap canvas, .visitor-map-wrap iframe { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    .visitor-map-wrap iframe { border: none; }
+    @media (max-width: 580px) { .visitors-section { padding-top: 32px; } .visitor-map-wrap { padding: 10px; } }
     .footer { margin-top: 66px; border-top: 1px solid var(--line); padding: 22px 0; color: #9ca8b3; font-size: 12px; text-align: center; }
     @media (max-width: 800px) {
       .header-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 13px 0 12px; gap: 8px; }
@@ -227,10 +231,12 @@
         <p class="engineering-intro">Undergraduate projects &amp; hands-on experience</p>
         <div id="projects-list"></div>
       </section>
-    </div>
-    <!-- Offscreen MapMyVisitors: preserve existing widget ID and collect visitor locations without showing a map. -->
-    <div id="visitor-tracker" class="visitor-tracker" aria-hidden="true">
-      <script async type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=bjLYHPat-Crpol3ZdkJeI8ZaiObK7JjjAvCaqCb59EM&amp;cl=ffffff&amp;w=a&amp;t=n"></script>
+      <section id="visitors" class="section visitors-section" aria-label="Global visitor map and visit statistics">
+        <div class="section-header"><h2 class="section-title">Global Visitors</h2></div>
+        <div class="visitor-map-wrap">
+          <script async type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=bjLYHPat-Crpol3ZdkJeI8ZaiObK7JjjAvCaqCb59EM&amp;cl=ffffff&amp;w=a"></script>
+        </div>
+      </section>
     </div>
     <footer class="footer" id="footer"></footer>
   </main>
