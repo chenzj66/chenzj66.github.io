@@ -303,6 +303,15 @@
         demoVideo: "videos/mulm-demo.mp4"
       },
       {
+        venue: "AAAI 2027",
+        title: "ULBCoder: Ultra-Low-Bitrate Video Streaming for Ubiquitous IoT Cameras",
+        authors: "Zijie Chen, Guiyun Fan, Kai Ying, Jinyang Huang, Chenhao Ying, Haiming Jin",
+        publication: "The 41st AAAI Conference on Artificial Intelligence (Accepted, 2027)",
+        image: "images/ulbcoder-aaai2027-teaser.svg",
+        paper: "",
+        demoVideo: ""
+      },
+      {
         venue: "MobiHoc 2026",
         title: "Democratizing LoRa Weak Signal Demodulation with Efficient AI",
         authors: "Zijie Chen, Haiming Jin, Rong Ding, Ningzhi Zhu, Guiyun Fan, Kai Ying, Chenhao Ying, Dongming Shan, Cheng Wang, Lu Su, Linghe Kong",
@@ -637,7 +646,7 @@
           <p class="paper-authors">${formatAuthors(p.authors, p.highlightAuthors)}</p>
           <p class="paper-pub">${escapeHTML(p.publication)}</p>
           <div class="paper-links">
-            ${safeURL(p.paper) ? `<a class="paper-link" href="${attr(p.paper)}" target="_blank" rel="noopener noreferrer">[paper]</a>` : `<span class="paper-link unset">[paper — add link]</span>`}
+            ${safeURL(p.paper) ? `<a class="paper-link" href="${attr(p.paper)}" target="_blank" rel="noopener noreferrer">[paper]</a>` : `<span class="paper-link unset" aria-disabled="true" title="Paper link coming soon">[paper]</span>`}
             ${safeURL(p.demoVideo) ? `<a class="paper-link" href="${attr(p.demoVideo)}" target="_blank" rel="noopener noreferrer" aria-label="Watch demo for ${attr(p.title)}">[demo]</a>` : ''}
           </div>
         </div>
