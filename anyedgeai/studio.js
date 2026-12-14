@@ -21,7 +21,10 @@ let en=false;
 try{en=localStorage.getItem("nlmStudioLocale")==="en"}catch{}
 const t=(cn,eng)=>en?eng:cn;
 const nav=()=>[["home",t("首页","Home")],["boards",t("硬件平台","Hardware")],["profile",t("性能分析","Profile")],["guide",t("使用指南","Guide")]];
-const brand=()=>`<a href="#home" class="brand" aria-label="NLM Studio"><img src="./studio.svg" alt="" width="39" height="39">NLM <span>Studio</span></a>`;
+const brand=()=>`<a href="#home" class="brand" aria-label="AnyEdge AI"><img src="./studio.svg" alt="" width="39" height="39">AnyEdge <span>AI</span></a>`;
+const sourceUrl=location.hostname==="anyedgeai.github.io"
+  ?"https://github.com/anyedgeai/anyedgeai.github.io"
+  :"https://github.com/chenzj66/chenzj66.github.io/tree/main/anyedgeai";
 let page="", selected=Targets[0], backend=selected.routes[0], model=null, filter="all", activeRow=0, report=null, example=true, error="",timer=0, ticket=0;
 const human=bytes=>bytes>=2**30?(bytes/2**30).toFixed(2)+" GiB":(bytes/2**20).toFixed(1)+" MiB";
 const typeNames=()=>({hf:t("原始权重","HF weights"),gguf:"GGUF",rkllm:"RKLLM"});
@@ -40,11 +43,11 @@ function layout(){
   $("#header").innerHTML=`<div class="container top">${brand()}
     <nav id="nav">${nav().map(([id,label])=>`<a href="#${id}" ${current===id?'aria-current="page"':""}>${label}</a>`).join("")}</nav>
     <div class="tools"><button id="lang" aria-label="${t("Switch to English","切换到中文")}">${icon("globe",17)} ${t("EN","中文")}</button>
-    <a class="btn small dark" href="#studio">${t("打开工作台","Open Studio")} ${icon("up",15)}</a>
+    <a class="btn small dark" href="#studio">NLM Studio ${icon("up",15)}</a>
     <button id="menu" aria-label="${t("导航","Navigation")}" aria-controls="nav" aria-expanded="false">${icon("menu",22)}</button></div>
     </div>`;
   $("#footer").innerHTML=`<div class="container foot">${brand()}<span>${t("面向端侧语言模型的研究工具","Research tools for on-device language models")}</span>
-    <a href="#credits">${t("图片来源","Credits")}</a><a href="#guide">${t("使用指南","Guide")}</a><a href="https://github.com/chenzj66/chenzj66.github.io/tree/main/nlm-studio" target="_blank" rel="noopener">GitHub ${icon("up",14)}</a></div>`;
+    <a href="#credits">${t("图片来源","Credits")}</a><a href="#guide">${t("使用指南","Guide")}</a><a href="${sourceUrl}" target="_blank" rel="noopener">GitHub ${icon("up",14)}</a></div>`;
   $("#lang").onclick=()=>{en=!en;try{localStorage.setItem("nlmStudioLocale",en?"en":"zh")}catch{}error="";render(false)};
   $("#menu").onclick=()=>$("#menu").setAttribute("aria-expanded",String($("#nav").classList.toggle("open")));
   $("#nav").onclick=()=>{$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")};
@@ -60,7 +63,7 @@ function home(){
   view.innerHTML=`<section class="hero"><div class="container stage"><div class="intro">
     <div class="eyebrow"><b></b>${t("端侧语言模型部署平台","EDGE LANGUAGE MODEL STUDIO")}</div>
     <h1>${t("让语言模型<br><em>跑在你的板子上。</em>","Language models.<br><em>On your device.</em>")}</h1>
-    <p>${t("从模型选型到板端推理。选择硬件、规划编译路径，<br class='wide'>在 NLM Studio 中部署，回到这里分析性能。","Pick a board, map out the build, deploy in NLM Studio and inspect every step of inference.")}</p>
+    <p>${t("选择开发板，生成编译和部署计划。<br class='wide'>用 NLM Studio 上板推理，在这里分析性能。","Choose your board and plan the build. Deploy with NLM Studio, then explore your results here.")}</p>
     <div class="actions"><a href="#hardware" class="btn primary">${t("开始部署","Get started")} ${icon("arrow",20)}</a>
     <a href="#profile" class="btn outline">${icon("chart",19)} ${t("体验性能分析","Explore Profile")}</a></div>
     </div><div class="visual">${Silicon.hero()}</div></div></section>
