@@ -77,7 +77,7 @@
     .paper-link { font-size: 15px; font-weight: 750; }
     .paper-link.unset { color: #8e9ead; }
     /* Academic Activities: independently controlled photo carousels. */
-    .activities-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: start; }
+    .activities-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; align-items: start; }
     .activity-card { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
     .activity-card .media-frame { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
     .activity-carousel { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #eff4f9; }
@@ -369,6 +369,17 @@
       }
     ],
     activities: [
+      {
+        id: "academic-sydney",
+        title: "Sydney, Australia",
+        venue: "NeurIPS 2026",
+        gallery: [
+          { image: "images/Academic%20activity/Sydney/1.svg", caption: "Sydney, Australia — NeurIPS poster discussion 1" },
+          { image: "images/Academic%20activity/Sydney/2.svg", caption: "Sydney, Australia — NeurIPS poster discussion 2" },
+          { image: "images/Academic%20activity/Sydney/3.svg", caption: "Sydney, Australia — Sydney Opera House" },
+          { image: "images/Academic%20activity/Sydney/4.svg", caption: "Sydney, Australia — Local food" }
+        ]
+      },
       {
         id: "academic-denver",
         title: "Denver, America",
