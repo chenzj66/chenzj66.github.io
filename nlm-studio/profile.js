@@ -67,6 +67,6 @@ function profile(){
   $("#csv").onclick=()=>{
     const keys=col.map(m=>m[0]);
     const data=[["response",...keys],...d.rows.map((row,i)=>[i+1,...keys.map(k=>valid(row[k])?row[k]:"")])];
-    download(example?"prism-example.csv":"prism-profile.csv",data.map(a=>a.join(",")).join("\r\n"),"text/csv");
+    download(example?"nlm-studio-example.csv":"nlm-studio-profile.csv",data.map(a=>a.join(",")).join("\r\n"),"text/csv");
   };
 }

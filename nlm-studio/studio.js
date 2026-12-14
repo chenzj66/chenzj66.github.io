@@ -18,10 +18,10 @@ const iconPaths={
 const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPaths[name]}"/></svg>`;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let en=false;
-try{en=localStorage.getItem("prismLocale")==="en"}catch{}
+try{en=localStorage.getItem("nlmStudioLocale")==="en"}catch{}
 const t=(cn,eng)=>en?eng:cn;
 const nav=()=>[["home",t("首页","Home")],["boards",t("硬件平台","Hardware")],["profile",t("性能分析","Profile")],["guide",t("使用指南","Guide")]];
-const brand=()=>`<a href="#home" class="brand" aria-label="NLM Prism"><img src="./prism.svg" alt="" width="39" height="39">NLM <span>Prism</span></a>`;
+const brand=()=>`<a href="#home" class="brand" aria-label="NLM Studio"><img src="./studio.svg" alt="" width="39" height="39">NLM <span>Studio</span></a>`;
 let page="", selected=Targets[0], backend=selected.routes[0], model=null, filter="all", activeRow=0, report=null, example=true, error="",timer=0, ticket=0;
 const human=bytes=>bytes>=2**30?(bytes/2**30).toFixed(2)+" GiB":(bytes/2**20).toFixed(1)+" MiB";
 const typeNames=()=>({hf:t("原始权重","HF weights"),gguf:"GGUF",rkllm:"RKLLM"});
@@ -44,8 +44,8 @@ function layout(){
     <button id="menu" aria-label="${t("导航","Navigation")}" aria-controls="nav" aria-expanded="false">${icon("menu",22)}</button></div>
     </div>`;
   $("#footer").innerHTML=`<div class="container foot">${brand()}<span>${t("面向端侧语言模型的研究工具","Research tools for on-device language models")}</span>
-    <a href="#guide">${t("使用指南","Guide")}</a><a href="https://github.com/chenzj66/chenzj66.github.io/tree/main/nlm-prism" target="_blank" rel="noopener">GitHub ${icon("up",14)}</a></div>`;
-  $("#lang").onclick=()=>{en=!en;try{localStorage.setItem("prismLocale",en?"en":"zh")}catch{}error="";render(false)};
+    <a href="#credits">${t("图片来源","Credits")}</a><a href="#guide">${t("使用指南","Guide")}</a><a href="https://github.com/chenzj66/chenzj66.github.io/tree/main/nlm-studio" target="_blank" rel="noopener">GitHub ${icon("up",14)}</a></div>`;
+  $("#lang").onclick=()=>{en=!en;try{localStorage.setItem("nlmStudioLocale",en?"en":"zh")}catch{}error="";render(false)};
   $("#menu").onclick=()=>$("#menu").setAttribute("aria-expanded",String($("#nav").classList.toggle("open")));
   $("#nav").onclick=()=>{$("#nav").classList.remove("open");$("#menu").setAttribute("aria-expanded","false")};
 }
@@ -53,7 +53,7 @@ function card(board){
   const preferred=page==="boards"&&filter!=="all"?board.routes.find(key=>Routes[key].type===filter):null;
   let route=Routes[preferred||board.routes[0]];
   return `<a href="#studio/${board.id}${preferred?"/"+preferred:""}" class="card">
-    <div class="art">${Silicon.board(board)}<span class="small-code">${board.routes.map(r=>Routes[r].type).join(" / ")}</span></div>
+    <div class="art" title="${esc(Photos[board.id].title)}">${hardwarePhoto(board)}<span class="small-code">${board.routes.map(r=>Routes[r].type).join(" / ")}</span></div>
     <div class="cardBody"><div><h3>${board.name}</h3><p>${route.label} <i>·</i> ${board.port}</p></div><span class="go">${icon("up",17)}</span></div></a>`;
 }
 function home(){
@@ -61,12 +61,12 @@ function home(){
     <div class="eyebrow"><b></b>${t("端侧语言模型部署平台","EDGE LANGUAGE MODEL STUDIO")}</div>
     <h1>${t("让语言模型<br><em>跑在你的板子上。</em>","Language models.<br><em>On your device.</em>")}</h1>
     <p>${t("从模型选型到板端推理。选择硬件、规划编译路径，<br class='wide'>在 NLM Studio 中部署，回到这里分析性能。","Pick a board, map out the build, deploy in NLM Studio and inspect every step of inference.")}</p>
-    <div class="actions"><a href="#boards" class="btn primary">${t("开始部署","Get started")} ${icon("arrow",20)}</a>
+    <div class="actions"><a href="#hardware" class="btn primary">${t("开始部署","Get started")} ${icon("arrow",20)}</a>
     <a href="#profile" class="btn outline">${icon("chart",19)} ${t("体验性能分析","Explore Profile")}</a></div>
     </div><div class="visual">${Silicon.hero()}</div></div></section>
-    <section class="container featured"><div class="sectionHead"><div><h2>${t("选择目标硬件","Choose your hardware")}</h2></div>
-    <a class="link" href="#boards">${t("查看全部 12 款","View all 12 boards")} ${icon("arrow",17)}</a></div>
-    <div class="cards">${Targets.slice(0,4).map(card).join("")}</div></section>
+    <section class="container featured" id="hardware"><div class="sectionHead"><div><h2>${t("选择目标硬件","Choose your hardware")}</h2></div>
+    <span class="total">${Targets.length} ${t("款硬件","targets")}</span></div>
+    <div class="cards">${Targets.map(card).join("")}</div></section>
     <section class="container story"><div class="sectionHead"><h2>${t("从权重到首个 token","From weights to first token")}</h2><a class="link" href="#guide">${t("了解部署流程","Read the guide")} ${icon("arrow",17)}</a></div>
     <div class="storyRow">${[
       ["chip","01","Profiler",t("查看硬件资源，区分板端实测和参考契约。","Inspect resources and separate real measurements from reference profiles.")],
@@ -89,7 +89,7 @@ function boards(){
   <div class="filters"><div class="segmented">${["all","NPU","GPU","CPU"].map(f=>`<button data-filter="${f}" aria-pressed="${f===filter}">${f==="all"?t("全部","All"):f}</button>`).join("")}</div>
   <label class="search">${icon("search")}<input type="search" id="query" autocomplete="off" placeholder="${t("搜索板型、芯片或 SDK","Search hardware or SDK")}" aria-label="${t("搜索硬件","Search hardware")}"></label></div>
   <div class="cards" id="catalog"></div>
-  <p class="aside">${t("设备插图仅用于区分平台。可生成计划的板型仍需核对固件、SDK 与实际硬件。","Board artwork is illustrative. Confirm firmware and SDK compatibility before deployment.")}</p></section>`;
+  <p class="aside">${t("实物图以对应开发板为例。部署前请核对硬件版本、固件和 SDK。","Photos show representative boards. Confirm firmware and SDK compatibility before deployment.")}</p></section>`;
   function list(){
     let q=$("#query").value.toLowerCase().trim();
     let rows=Targets.filter(b=>(filter==="all"||b.routes.some(r=>Routes[r].type===filter))&&
@@ -173,7 +173,7 @@ function studio(){
     [t("推理与分析","Run & profile"),r.runtime]
   ];
   view.innerHTML=`<section class="container page"><a class="link back" href="#boards">${icon("back",16)} ${t("更换硬件","Change board")}</a>
-    <div class="workspace"><div class="panel setup"><div class="chosen"><div><small>${t("目标硬件","Target device")}   /   ${b.port}</small><h1>${b.name}</h1></div>${Silicon.board(b)}</div>
+    <div class="workspace"><div class="panel setup"><div class="chosen"><div><small>${t("目标硬件","Target device")}   /   ${b.port}</small><h1>${b.name}</h1><a href="#credits" class="photoBy">${t("图示","Pictured")} · ${esc(Photos[b.id].title)}</a></div>${hardwarePhoto(b)}</div>
     <h3>${t("选择执行后端","Choose a backend")}</h3><div class="routes">${b.routes.map(key=>`<button data-route="${key}" aria-pressed="${key===backend}">${Routes[key].type} · ${Routes[key].label}</button>`).join("")}</div>
     <p class="note">${r.experimental?`<b>${t("实验支持","Experimental")}</b> · `:""}${t(...r.note)}</p>
     <div class="sectionHead"><h3>${t("导入模型","Add a model")}</h3><button id="sample" class="link">${t("用示例规划","Try an example")}</button></div>
@@ -192,7 +192,7 @@ function studio(){
   if(model)$("#clear").onclick=()=>{model=null;error="";studio()};
   $("#savePlan").onclick=()=>{
     if(!model)return;
-    download("Prism-"+b.id+".nlmplan",JSON.stringify({schema:"nlm.prism.plan.v1",target:b.id,backend,format:model.format,model:Array.from(model.name).slice(0,128).join(""),example:!model.local},null,2));
+    download("NLM-Studio-"+b.id+".nlmplan",JSON.stringify({schema:"nlm.studio.plan.v1",target:b.id,backend,format:model.format,model:Array.from(model.name).slice(0,128).join(""),example:!model.local},null,2));
     notify(t("请把 .nlmplan 拖到桌面版 Studio。","Drop the .nlmplan file into NLM Studio."));
   };
 }

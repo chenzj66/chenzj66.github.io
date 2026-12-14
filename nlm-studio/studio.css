@@ -87,3 +87,42 @@ body:has(.workspace),body:has(.profileHead){background:linear-gradient(#f4f6ff,#
 .page{padding:32px 0 55px}.title{margin-bottom:23px}.title p{font-size:14px}.filters{align-items:stretch;flex-direction:column;gap:11px}.segmented button{flex:1;padding-inline:6px}.profileHead{grid-template-columns:1fr;gap:14px}.panel,.graphs .panel{padding:20px}.setup .sectionHead h3{font-size:17px}.chosen{min-height:110px}.drop small{font-size:12px}.measure{flex-wrap:wrap}.readings{grid-template-columns:repeat(2,minmax(0,1fr))}.reading{padding:15px}.graphs .sectionHead{flex-wrap:wrap}.foot{gap:14px;font-size:12px}.foot .brand{font-size:16px}.foot img{width:26px;height:26px}summary{font-size:16px}.visual .silicon{max-height:355px}.plan h2{font-size:21px}}
 @media(max-width:375px){.cards{grid-template-columns:1fr}.actions .btn{font-size:13px;padding-inline:10px}.top .brand{font-size:17px}.sectionHead h2{font-size:19px}.readings{grid-template-columns:1fr 1fr}.reading{padding:11px}.foot .brand{font-size:14px}.foot{gap:9px}.actions{gap:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the hardware catalogue open on the first visit. */
+#hardware{scroll-margin-top:75px}
+.total{font-size:14px;color:var(--muted);font-weight:550}
+.art{aspect-ratio:1.72;background:#f6f8fc}
+.product{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;mix-blend-mode:multiply;flex:none;transition:transform .42s cubic-bezier(.2,.7,.4,1)}
+.art .product{position:absolute;inset:0}
+.product .real{position:absolute;width:84%;height:77%;object-fit:contain;opacity:0;transition:opacity .32s}
+.product.ready .real{opacity:1}
+.product.ready .board{display:none}
+.product .board{max-height:95%;max-width:100%;opacity:.72}
+.product.fallback:after{content:"示意图";font-size:10px;position:absolute;bottom:6px;right:8px;color:#465478;background:white;padding:1px 5px;border-radius:4px}
+:lang(en) .product.fallback:after{content:"Illustration"}
+.card:hover .product{transform:scale(1.06)}
+.card .small-code{font-size:10px;letter-spacing:.25px;top:8px;left:9px;padding:3px 7px;background:#fffe}
+.product-rk3588 .real{height:99%;width:43%;transform:rotate(-90deg);border-radius:9px}
+.product-jetson-nano .real,.product-rv1106g3 .real{height:99%}
+.product-jetson-orin .real{width:auto;height:95%;max-width:none;left:50%;clip-path:inset(0 0 11% 51%);transform:translate(-75%,5%)}
+.product-raspberry-pi-5 .real{width:auto;height:79%;border-radius:9px}
+.product-licheerv-nano .real,.product-stm32n6 .real,.product-rv1106g2 .real{width:89%;height:90%}
+.product-nt98566 .real{width:81%;height:84%}
+.product-k230d .real,.product-milkv-duo .real{height:81%;width:80%}
+.photoBy{font-size:12px;color:#555f82;display:inline-block;margin-top:9px;line-height:1.4}
+.photoBy:hover{text-decoration:underline}
+.chosen .product{width:41%;height:auto;aspect-ratio:1.58}
+.chosen .product .board{width:96%}
+.credits{padding:0;list-style:none}
+.credits li{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.credits small{display:block;color:var(--muted)}.credits span{font-size:13px;text-align:right;color:var(--muted)}
+@media(max-width:660px){
+ .art{aspect-ratio:1.4}
+ .card .small-code{font-size:8px;top:4px;left:5px;padding:2px 4px}
+ .product-rk3588 .real{width:50%}
+ .product-nt98566 .real{height:68%}
+ .foot{flex-wrap:wrap;gap:12px;justify-content:center;padding:19px 0}
+ .foot .brand{width:100%;justify-content:center}
+ .chosen{padding:13px}
+ .chosen .product{width:37%}
+ .photoBy{font-size:11px}
+}
