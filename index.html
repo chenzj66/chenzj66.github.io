@@ -291,7 +291,9 @@
         image: "images/mvlm-teaser.svg",
         paper: "https://cvpr.thecvf.com/virtual/2026/poster/40028",
         // The demo link appears beside [paper].
-        demoVideo: "videos/mvlm-demo.mp4"
+        demoVideo: "videos/mvlm-demo.mp4",
+        github: "https://github.com/chenzj66/uVLM",
+        huggingFace: "https://huggingface.co/AnyEdge/uVLM-b-INT8"
       },
       {
         venue: "NeurIPS 2026",
@@ -659,6 +661,8 @@
           <div class="paper-links">
             ${safeURL(p.paper) ? `<a class="paper-link" href="${attr(p.paper)}" target="_blank" rel="noopener noreferrer">[paper]</a>` : `<span class="paper-link unset" aria-disabled="true" title="Paper link coming soon">[paper]</span>`}
             ${safeURL(p.demoVideo) ? `<a class="paper-link" href="${attr(p.demoVideo)}" target="_blank" rel="noopener noreferrer" aria-label="Watch demo for ${attr(p.title)}">[demo]</a>` : ''}
+            ${safeURL(p.github) ? `<a class="paper-link" href="${attr(p.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository for ${attr(p.title)}">[GitHub]</a>` : ''}
+            ${safeURL(p.huggingFace) ? `<a class="paper-link" href="${attr(p.huggingFace)}" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face model for ${attr(p.title)}">[Hugging Face]</a>` : ''}
           </div>
         </div>
       </article>`).join('');
